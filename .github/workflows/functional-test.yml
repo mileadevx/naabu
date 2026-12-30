@@ -10,10 +10,10 @@ on:
 jobs:
   functional:
     name: Functional Test
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       matrix:
-        os: [self-hosted] # Todo: windows-latest, macOS-latest
+        os: [ubuntu-latest] # Todo: windows-latest, macOS-latest
 
     steps:
       - name: Set up Go

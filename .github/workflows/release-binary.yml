@@ -29,7 +29,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   build-linux:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Code checkout
         uses: actions/checkout@v5
@@ -50,7 +50,7 @@ jobs:
           workdir: /
 
   build-linux-arm64:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
     steps:
       - name: Code checkout
         uses: actions/checkout@v5
